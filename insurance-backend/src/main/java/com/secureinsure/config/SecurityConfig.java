@@ -60,7 +60,7 @@ public class SecurityConfig {
                         // H2 console restricted to admin roles only
                         .requestMatchers("/h2-console/**").hasRole("SUPER_ADMIN")
                         .requestMatchers("/swagger-ui/**", "/swagger-ui.html", "/api-docs/**", "/v3/api-docs/**").permitAll()
-                        .requestMatchers("/actuator/**").permitAll()
+                        .requestMatchers("/actuator/**", "/api/health").permitAll()
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
 
                         // Admin-only endpoints
