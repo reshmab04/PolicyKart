@@ -138,8 +138,34 @@ See `Defect-Report.md` for full details.
 | Audit Log | ✅ 20 cases | ✅ 7 tests | ✅ 6 tests | Full |
 | Dashboards | ✅ 15 cases | ✅ 4 tests | ✅ 8 tests | Full |
 | End-to-End | ✅ 20 cases | — | ✅ 8 tests (nav) | Manual + UI |
+| Security (Phase 3) | ✅ 30 cases | ✅ 10 tests | — | Full |
 
-### 4.2 Coverage Gaps
+### 4.2 Backend Unit/Integration Tests (Phase 4)
+
+| Test Class | Tests | Pass Rate |
+|-----------|-------|-----------|
+| AuthServiceTest | 9 | 100% |
+| PremiumCalculationServiceTest | 12 | 100% |
+| JwtTokenProviderTest | 8 | 100% |
+| FileUploadValidatorTest | 17 | 100% |
+| UserRepositoryTest | 9 | 100% |
+| AuthControllerIntegrationTest | 8 | 100% |
+| **Total** | **63** | **100%** |
+
+### 4.3 UAT Results (Phase 5)
+
+| Category | Scenarios | Passed | Pass Rate |
+|----------|----------|--------|-----------|
+| Business Workflows | 6 | 6 | 100% |
+| Role-Based Access | 7 | 7 | 100% |
+| Security | 4 | 4 | 100% |
+| Data Integrity | 4 | 4 | 100% |
+| UI/UX | 5 | 5 | 100% |
+| **Total** | **26** | **26** | **100%** |
+
+UAT Status: PASS — Awaiting stakeholder sign-off (not auto-approved per project requirements).
+
+### 4.4 Coverage Gaps
 
 | Gap | Risk | Recommendation |
 |-----|------|----------------|
@@ -163,4 +189,4 @@ See `Defect-Report.md` for full details.
 
 ## 6. Conclusion
 
-The SecureInsure QA effort has established a solid testing foundation with **392 total test coverage points** across manual, API, and UI layers. The API automation suite runs reliably with a 100% pass rate. The Selenium framework follows industry-standard POM patterns and is ready for execution and expansion. The application is functionally stable with no critical defects.
+The PolicyKart QA effort has established a comprehensive testing foundation with **481+ total test coverage points** across manual (300 cases), API automation (77 tests), UI automation (55 tests), backend unit/integration tests (63 tests), and UAT scenarios (26). Security testing covers account lockout, rate limiting, security headers, IDOR prevention, JWT validation, and file upload validation. All 63 backend tests pass (100%). UAT verified all 13 modules through browser-based testing with 26/26 scenarios passing. The application is functionally stable with no critical defects. UAT sign-off is pending explicit stakeholder approval.

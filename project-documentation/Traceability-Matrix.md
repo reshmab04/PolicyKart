@@ -200,7 +200,23 @@ This matrix maps each functional requirement to its corresponding test cases acr
 
 ---
 
-## 16. Coverage Summary
+## 16. Security Module (Phase 3)
+
+| Req ID | Requirement | Manual TCs | API Tests | Unit Tests | Postman |
+|--------|------------|------------|-----------|-----------|---------|
+| SEC-01 | Account lockout after 5 failed attempts | TC-SEC-001 to 006 | SecurityApiTest.testAccountLockout, testLockedAccountRejectsCorrectPassword | AuthServiceTest (6 login tests) | — |
+| SEC-02 | Rate limiting (10/min auth, 60/min general) | TC-SEC-007 to 011 | SecurityApiTest.testRateLimiting, testRateLimitResponseFormat | — | — |
+| SEC-03 | Security headers in responses | TC-SEC-012 to 016 | SecurityApiTest.testSecurityHeaders | AuthControllerIntegrationTest.securityHeadersPresent | — |
+| SEC-04 | IDOR prevention (ownership-based access) | TC-SEC-017 to 022 | SecurityApiTest.testProtectedEndpointRequiresAuth | — | — |
+| SEC-05 | Environment variable externalization | TC-SEC-023 to 025 | — | JwtTokenProviderTest.randomKeyWhenSecretBlank | — |
+| SEC-06 | H2 console restricted to SUPER_ADMIN | TC-SEC-026 | SecurityApiTest.testH2ConsoleRestricted | — | — |
+| SEC-07 | File upload validation | TC-SEC-027 to 030 | — | FileUploadValidatorTest (17 tests) | — |
+| SEC-08 | JWT token validation | — | SecurityApiTest.testInvalidJwt, testJwtRequired | JwtTokenProviderTest (8 tests) | — |
+| SEC-09 | Login error no info leak | — | SecurityApiTest.testLoginErrorNoInfoLeak | AuthServiceTest.loginNonExistentUser | — |
+
+---
+
+## 17. Coverage Summary
 
 | Module | Requirements | Manual | API | UI | Postman | Coverage |
 |--------|-------------|--------|-----|-----|---------|----------|
@@ -218,4 +234,17 @@ This matrix maps each functional requirement to its corresponding test cases acr
 | Audit Log | 6 | 6/6 | 4/6 | 4/6 | 2/6 | 100% (manual) |
 | Dashboards | 5 | 5/5 | 3/5 | 4/5 | 1/5 | 100% (manual) |
 | End-to-End | 6 | 6/6 | — | 1/6 | — | 100% (manual) |
-| **TOTAL** | **84** | **84/84** | **42/84** | **32/84** | **31/84** | **100% manual** |
+| Security | 9 | 9/9 | 7/9 | 0/9 | 0/9 | 100% (manual) |
+| **TOTAL** | **93** | **93/93** | **49/93** | **32/93** | **31/93** | **100% manual** |
+
+### Backend Unit/Integration Tests (Phase 4)
+
+| Test Class | Tests | Coverage Area |
+|-----------|-------|---------------|
+| AuthServiceTest | 9 | Login, lockout, registration, password change |
+| PremiumCalculationServiceTest | 12 | Age loading, riders, duration, coverage, tax |
+| JwtTokenProviderTest | 8 | Generate, validate, extract, tampered, expired, blank secret |
+| FileUploadValidatorTest | 17 | Valid types, oversized, path traversal, blocked extensions |
+| UserRepositoryTest | 9 | CRUD, lockout fields, email uniqueness |
+| AuthControllerIntegrationTest | 8 | Login, register, /me, security headers |
+| **Total** | **63** | **All passing** |
