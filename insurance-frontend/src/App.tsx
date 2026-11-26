@@ -36,6 +36,8 @@ import ClaimSubmit from '@/pages/claims/ClaimSubmit';
 import NotificationPage from '@/pages/notifications/NotificationPage';
 import AuditLogPage from '@/pages/audit/AuditLog';
 import ProfilePage from '@/pages/profile/ProfilePage';
+import LandingPage from '@/pages/landing/LandingPage';
+import FeaturesPage from '@/pages/landing/FeaturesPage';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -67,6 +69,8 @@ export default function App() {
       <BrowserRouter>
         <AuthProvider>
           <Routes>
+            <Route path="/" element={<LandingPage />} />
+            <Route path="/features" element={<FeaturesPage />} />
             <Route path="/login" element={<Login />} />
 
             <Route element={<ProtectedRoute />}>
@@ -101,7 +105,7 @@ export default function App() {
               </Route>
             </Route>
 
-            <Route path="*" element={<Navigate to="/dashboard" replace />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
           <Toaster position="top-right" />
         </AuthProvider>

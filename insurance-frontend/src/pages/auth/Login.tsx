@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { Shield, Eye, EyeOff } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { Shield, Eye, EyeOff, ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -35,14 +35,20 @@ export default function Login() {
   const demoCredentials = [
     { label: 'Admin', email: 'admin@cis.com', password: 'Admin@123' },
     { label: 'Customer', email: 'john.doe@email.com', password: 'Customer@123' },
+    { label: 'Agent', email: 'agent@cis.com', password: 'Agent@123' },
     { label: 'Underwriter', email: 'underwriter@cis.com', password: 'Under@123' },
     { label: 'Claims', email: 'claims@cis.com', password: 'Claims@123' },
+    { label: 'Finance', email: 'finance@cis.com', password: 'Finance@123' },
+    { label: 'QA', email: 'qa@cis.com', password: 'Tester@123' },
   ];
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="w-full max-w-md space-y-6">
         <div className="flex flex-col items-center gap-3">
+          <Link to="/" className="mb-1 flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors">
+            <ArrowLeft className="h-3 w-3" /> Back to home
+          </Link>
           <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-primary text-primary-foreground">
             <Shield className="h-8 w-8" />
           </div>
