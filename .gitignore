@@ -1,0 +1,41 @@
+# Backend
+insurance-backend/target/
+insurance-backend/data/
+insurance-backend/*.db
+insurance-backend/.mvn/
+insurance-backend/mvnw
+insurance-backend/mvnw.cmd
+
+# Frontend
+insurance-frontend/node_modules/
+insurance-frontend/dist/
+insurance-frontend/.vite/
+
+# Automation
+insurance-automation/target/
+insurance-automation/test-output/
+insurance-automation/allure-results/
+
+# API Testing
+insurance-api-testing/target/
+insurance-api-testing/test-output/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Claude Code
+.claude/
+
+# Env
+.env
+*.env.local
+
+# Logs
+*.log
+logs/
+
+# OS
+Thumbs.db

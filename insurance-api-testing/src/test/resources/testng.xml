@@ -1,0 +1,64 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="SecureInsure API Test Suite" verbose="1">
+
+    <test name="Authentication Tests">
+        <classes>
+            <class name="com.secureinsure.tests.AuthApiTest"/>
+        </classes>
+    </test>
+
+    <test name="Customer API Tests">
+        <classes>
+            <class name="com.secureinsure.tests.CustomerApiTest"/>
+        </classes>
+    </test>
+
+    <test name="Product API Tests">
+        <classes>
+            <class name="com.secureinsure.tests.ProductApiTest"/>
+        </classes>
+    </test>
+
+    <test name="Quote API Tests">
+        <classes>
+            <class name="com.secureinsure.tests.QuoteApiTest"/>
+        </classes>
+    </test>
+
+    <test name="Policy API Tests">
+        <classes>
+            <class name="com.secureinsure.tests.PolicyApiTest"/>
+        </classes>
+    </test>
+
+    <test name="Payment API Tests">
+        <classes>
+            <class name="com.secureinsure.tests.PaymentApiTest"/>
+        </classes>
+    </test>
+
+    <test name="Renewal API Tests">
+        <classes>
+            <class name="com.secureinsure.tests.RenewalApiTest"/>
+        </classes>
+    </test>
+
+    <test name="Claim API Tests">
+        <classes>
+            <class name="com.secureinsure.tests.ClaimApiTest"/>
+        </classes>
+    </test>
+
+    <test name="Audit API Tests">
+        <classes>
+            <class name="com.secureinsure.tests.AuditApiTest"/>
+        </classes>
+    </test>
+
+    <test name="Dashboard API Tests">
+        <classes>
+            <class name="com.secureinsure.tests.DashboardApiTest"/>
+        </classes>
+    </test>
+
+</suite>

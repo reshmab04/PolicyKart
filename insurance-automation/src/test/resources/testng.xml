@@ -1,0 +1,70 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="SecureInsure UI Automation Suite" verbose="1">
+
+    <test name="Login Tests">
+        <classes>
+            <class name="com.secureinsure.tests.LoginTest"/>
+        </classes>
+    </test>
+
+    <test name="Dashboard Tests">
+        <classes>
+            <class name="com.secureinsure.tests.DashboardTest"/>
+        </classes>
+    </test>
+
+    <test name="Navigation Tests">
+        <classes>
+            <class name="com.secureinsure.tests.NavigationTest"/>
+        </classes>
+    </test>
+
+    <test name="Customer Tests">
+        <classes>
+            <class name="com.secureinsure.tests.CustomerTest"/>
+        </classes>
+    </test>
+
+    <test name="Product Catalog Tests">
+        <classes>
+            <class name="com.secureinsure.tests.ProductCatalogTest"/>
+        </classes>
+    </test>
+
+    <test name="Policy Tests">
+        <classes>
+            <class name="com.secureinsure.tests.PolicyTest"/>
+        </classes>
+    </test>
+
+    <test name="Claim Tests">
+        <classes>
+            <class name="com.secureinsure.tests.ClaimTest"/>
+        </classes>
+    </test>
+
+    <test name="Payment Tests">
+        <classes>
+            <class name="com.secureinsure.tests.PaymentTest"/>
+        </classes>
+    </test>
+
+    <test name="Renewal Tests">
+        <classes>
+            <class name="com.secureinsure.tests.RenewalTest"/>
+        </classes>
+    </test>
+
+    <test name="Notification Tests">
+        <classes>
+            <class name="com.secureinsure.tests.NotificationTest"/>
+        </classes>
+    </test>
+
+    <test name="Audit Log Tests">
+        <classes>
+            <class name="com.secureinsure.tests.AuditLogTest"/>
+        </classes>
+    </test>
+
+</suite>

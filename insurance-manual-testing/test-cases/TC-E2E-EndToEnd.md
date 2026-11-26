@@ -1,0 +1,26 @@
+# Test Cases — End-to-End Integration (TC-E2E)
+
+| TC ID | Title | Priority | Precondition | Steps | Expected Result |
+|-------|-------|----------|-------------|-------|-----------------|
+| TC-E2E-001 | Full policy lifecycle | Critical | Admin logged in, customer and product exist | 1. Register customer 2. Generate quote 3. Submit application 4. Application auto-assessed (risk ≤ 60) or manually approved 5. Policy issued (PENDING_PAYMENT) 6. Pay premium (mock) 7. Policy ACTIVE | Complete lifecycle from customer registration to active policy. All records linked. |
+| TC-E2E-002 | Full claim lifecycle | Critical | ACTIVE policy exists | 1. Submit claim for active policy 2. Claims Officer starts investigation 3. Officer approves claim 4. Officer settles claim 5. Officer closes claim | Claim progresses: SUBMITTED → UNDER_INVESTIGATION → APPROVED → SETTLED → CLOSED. Settlement reference generated. |
+| TC-E2E-003 | Full renewal lifecycle | Critical | ACTIVE policy exists | 1. Admin generates renewal offer 2. Customer/Agent confirms renewal | Policy renewed: status RENEWED, new premium (5% higher), new dates, version incremented. Renewal record: RENEWED status. |
+| TC-E2E-004 | High-risk application flow | Critical | Customer with high risk factors | 1. Generate quote for high-risk customer 2. Submit application 3. Risk score > 60 → MANUAL_REVIEW 4. Underwriter reviews and approves 5. Policy issued 6. Pay premium | Complete flow with manual underwriting step. |
+| TC-E2E-005 | Application rejection flow | High | Customer exists | 1. Generate quote 2. Submit application 3. Application goes to manual review 4. Underwriter rejects | Application status: REJECTED. No policy created. Rejection reason stored. |
+| TC-E2E-006 | Claim rejection flow | High | ACTIVE policy, claim submitted | 1. Submit claim 2. Investigate 3. Reject claim 4. Close claim | Claim: REJECTED → CLOSED. No settlement. Rejection reason stored. |
+| TC-E2E-007 | Multi-role workflow | Critical | All roles configured | 1. Admin creates customer 2. Agent generates quote 3. Customer submits application 4. Underwriter reviews 5. Admin issues policy 6. Customer pays 7. Customer files claim 8. Claims Officer processes claim | Each role performs their designated actions successfully. |
+| TC-E2E-008 | Audit trail completeness | High | Full lifecycle completed | 1. Complete policy lifecycle 2. Check audit log | Audit entries for: LOGIN, CREATE_CUSTOMER, GENERATE_QUOTE, SUBMIT_APPLICATION, APPROVE_APPLICATION, CREATE_POLICY, PROCESS_PAYMENT. |
+| TC-E2E-009 | Dashboard stats after transactions | High | Multiple transactions completed | 1. Create policies and payments 2. View admin dashboard | All stat cards reflect current data: customer count, active policies, premium collected, claims settled. |
+| TC-E2E-010 | Customer self-service flow | High | Customer logged in with active policy | 1. View my policies 2. File a claim 3. Track claim status 4. View notifications | Customer can self-serve: view policies, file claims, track progress. |
+| TC-E2E-011 | Payment triggers policy activation | Critical | PENDING_PAYMENT policy | 1. Initiate payment via API 2. Process payment | Policy status: PENDING_PAYMENT → ACTIVE. Payment: COMPLETED. Transaction ID generated. |
+| TC-E2E-012 | Renewal with changed coverage | High | ACTIVE policy | 1. Generate renewal offer with higher coverage 2. Verify premium recalculation 3. Confirm | Premium proportionally adjusted. New coverage and premium on policy. |
+| TC-E2E-013 | Multiple policies for one customer | Medium | Customer exists | 1. Create Term Life policy 2. Create Health policy for same customer | Both policies active. Customer detail shows both. Claims can be filed against either. |
+| TC-E2E-014 | Concurrent claim and renewal | Medium | Active policy nearing expiry | 1. File claim on policy 2. Generate renewal offer | Both operations succeed independently. Claim and renewal tracked separately. |
+| TC-E2E-015 | Data consistency across pages | High | Full data exists | 1. Check customer count on dashboard vs /customers 2. Check policy count vs /policies 3. Check claim count vs /claims | Counts match across dashboard stats and list pages. |
+| TC-E2E-016 | Partial claim approval | Medium | Claim for ₹1,00,000 | 1. Submit claim requesting ₹1,00,000 2. Approve with ₹75,000 | Requested: ₹1,00,000. Approved: ₹75,000. Both amounts visible on claim detail. |
+| TC-E2E-017 | Declined renewal — policy unchanged | Medium | ACTIVE policy, offer generated | 1. Decline renewal 2. Check policy | Policy remains ACTIVE with original premium, coverage, dates. Renewal: NOT_RENEWED. |
+| TC-E2E-018 | Navigation — breadcrumbs and back | Medium | On various pages | 1. Navigate Customer > Detail > Back 2. Policy > Detail > Back | Breadcrumb trail correct. Back navigation preserves page state. |
+| TC-E2E-019 | Dark mode — all pages | Medium | Dark mode enabled | 1. Navigate through all pages in dark mode | All pages render correctly. No contrast issues. All badges visible. |
+| TC-E2E-020 | Responsive — all pages at mobile | Medium | — | 1. Set viewport to 375px 2. Navigate all pages | All pages usable at mobile width. Sidebar collapses. Tables scroll. Forms stack. |
+
+**Total: 20 test cases**

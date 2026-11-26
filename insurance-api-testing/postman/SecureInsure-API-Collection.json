@@ -1,0 +1,439 @@
+{
+  "info": {
+    "name": "SecureInsure API Collection",
+    "description": "Complete API collection for SecureInsure Core Insurance Management System.\n\nBase URL: http://localhost:8080/api\n\nDefault credentials:\n- Admin: admin@cis.com / Admin@123\n\nWorkflow:\n1. Run \"Login\" to get a JWT token\n2. The token is auto-saved to the {{token}} variable\n3. All other requests use {{token}} for auth",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key": "baseUrl", "value": "http://localhost:8080/api"},
+    {"key": "token", "value": ""}
+  ],
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Login (Admin)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "if (jsonData.data && jsonData.data.token) {",
+                  "    pm.collectionVariables.set('token', jsonData.data.token);",
+                  "    console.log('Token saved successfully');",
+                  "}",
+                  "",
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response has token', function () {",
+                  "    pm.expect(jsonData.data.token).to.not.be.empty;",
+                  "});",
+                  "",
+                  "pm.test('Role is ADMIN', function () {",
+                  "    pm.expect(jsonData.data.role).to.eql('ADMIN');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"admin@cis.com\",\n    \"password\": \"Admin@123\"\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/auth/login", "host": ["{{baseUrl}}"], "path": ["auth", "login"]}
+          }
+        },
+        {
+          "name": "Login (Invalid Credentials)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 401', function () {",
+                  "    pm.response.to.have.status(401);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"admin@cis.com\",\n    \"password\": \"wrongpassword\"\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/auth/login", "host": ["{{baseUrl}}"], "path": ["auth", "login"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Customers",
+      "item": [
+        {
+          "name": "Get All Customers",
+          "event": [{"listen": "test", "script": {"exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));", "pm.test('Has content', () => pm.expect(pm.response.json().data.content).to.be.an('array'));"]}}],
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{baseUrl}}/customers?page=0&size=10", "host": ["{{baseUrl}}"], "path": ["customers"], "query": [{"key": "page", "value": "0"}, {"key": "size", "value": "10"}]}
+          }
+        },
+        {
+          "name": "Get Customer by ID",
+          "event": [{"listen": "test", "script": {"exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));", "pm.test('Has customer data', () => pm.expect(pm.response.json().data.id).to.eql(1));"]}}],
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{baseUrl}}/customers/1", "host": ["{{baseUrl}}"], "path": ["customers", "1"]}
+          }
+        },
+        {
+          "name": "Create Customer",
+          "event": [{"listen": "test", "script": {"exec": ["pm.test('Status 200/201', () => pm.expect(pm.response.code).to.be.oneOf([200, 201]));", "pm.test('Customer created', () => pm.expect(pm.response.json().data.firstName).to.eql('Priya'));"]}}],
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"firstName\": \"Priya\",\n    \"lastName\": \"Patel\",\n    \"email\": \"priya.patel@example.com\",\n    \"phone\": \"9876543210\",\n    \"dateOfBirth\": \"1992-03-20\",\n    \"gender\": \"FEMALE\",\n    \"address\": \"456 MG Road, Bangalore\",\n    \"city\": \"Bangalore\",\n    \"state\": \"Karnataka\",\n    \"pincode\": \"560001\",\n    \"idType\": \"PAN\",\n    \"idNumber\": \"ABCDE1234F\"\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/customers", "host": ["{{baseUrl}}"], "path": ["customers"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "Get All Products",
+          "event": [{"listen": "test", "script": {"exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));", "pm.test('Has products', () => pm.expect(pm.response.json().data.length).to.be.above(0));"]}}],
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{baseUrl}}/products", "host": ["{{baseUrl}}"], "path": ["products"]}
+          }
+        },
+        {
+          "name": "Get Product by ID",
+          "event": [{"listen": "test", "script": {"exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));", "pm.test('Has product', () => pm.expect(pm.response.json().data.id).to.eql(1));"]}}],
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{baseUrl}}/products/1", "host": ["{{baseUrl}}"], "path": ["products", "1"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Quotes",
+      "item": [
+        {
+          "name": "Get All Quotes",
+          "event": [{"listen": "test", "script": {"exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));"]}}],
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{baseUrl}}/quotes?page=0&size=10", "host": ["{{baseUrl}}"], "path": ["quotes"], "query": [{"key": "page", "value": "0"}, {"key": "size", "value": "10"}]}
+          }
+        },
+        {
+          "name": "Generate Quote",
+          "event": [{"listen": "test", "script": {"exec": ["pm.test('Status 200/201', () => pm.expect(pm.response.code).to.be.oneOf([200, 201]));", "pm.test('Has premium', () => pm.expect(pm.response.json().data.premiumAmount).to.be.above(0));"]}}],
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"productId\": 1,\n    \"customerId\": 1,\n    \"coverageAmount\": 500000,\n    \"policyTerm\": 10\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/quotes/generate", "host": ["{{baseUrl}}"], "path": ["quotes", "generate"]}
+          }
+        },
+        {
+          "name": "Get Quote by ID",
+          "event": [{"listen": "test", "script": {"exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));"]}}],
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{baseUrl}}/quotes/1", "host": ["{{baseUrl}}"], "path": ["quotes", "1"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Applications",
+      "item": [
+        {
+          "name": "Get All Applications",
+          "event": [{"listen": "test", "script": {"exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));"]}}],
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{baseUrl}}/applications?page=0&size=10", "host": ["{{baseUrl}}"], "path": ["applications"], "query": [{"key": "page", "value": "0"}, {"key": "size", "value": "10"}]}
+          }
+        },
+        {
+          "name": "Get Application by ID",
+          "event": [{"listen": "test", "script": {"exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));"]}}],
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{baseUrl}}/applications/1", "host": ["{{baseUrl}}"], "path": ["applications", "1"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Underwriting",
+      "item": [
+        {
+          "name": "Get Underwriting Queue",
+          "event": [{"listen": "test", "script": {"exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));"]}}],
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{baseUrl}}/underwriting/queue", "host": ["{{baseUrl}}"], "path": ["underwriting", "queue"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Policies",
+      "item": [
+        {
+          "name": "Get All Policies",
+          "event": [{"listen": "test", "script": {"exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));", "pm.test('Has content', () => pm.expect(pm.response.json().data.content).to.be.an('array'));"]}}],
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{baseUrl}}/policies?page=0&size=10", "host": ["{{baseUrl}}"], "path": ["policies"], "query": [{"key": "page", "value": "0"}, {"key": "size", "value": "10"}]}
+          }
+        },
+        {
+          "name": "Get Policy by ID",
+          "event": [{"listen": "test", "script": {"exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));", "pm.test('Has policy number', () => pm.expect(pm.response.json().data.policyNumber).to.not.be.empty);"]}}],
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{baseUrl}}/policies/1", "host": ["{{baseUrl}}"], "path": ["policies", "1"]}
+          }
+        },
+        {
+          "name": "Get Policies by Customer",
+          "event": [{"listen": "test", "script": {"exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));"]}}],
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{baseUrl}}/policies/customer/1", "host": ["{{baseUrl}}"], "path": ["policies", "customer", "1"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Payments",
+      "item": [
+        {
+          "name": "Get All Payments",
+          "event": [{"listen": "test", "script": {"exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));"]}}],
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{baseUrl}}/payments?page=0&size=10", "host": ["{{baseUrl}}"], "path": ["payments"], "query": [{"key": "page", "value": "0"}, {"key": "size", "value": "10"}]}
+          }
+        },
+        {
+          "name": "Get Payment by ID",
+          "event": [{"listen": "test", "script": {"exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));"]}}],
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{baseUrl}}/payments/1", "host": ["{{baseUrl}}"], "path": ["payments", "1"]}
+          }
+        },
+        {
+          "name": "Get Payments by Policy",
+          "event": [{"listen": "test", "script": {"exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));"]}}],
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{baseUrl}}/payments/policy/1", "host": ["{{baseUrl}}"], "path": ["payments", "policy", "1"]}
+          }
+        },
+        {
+          "name": "Initiate Payment",
+          "event": [{"listen": "test", "script": {"exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));"]}}],
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"policyId\": 1,\n    \"paymentMethod\": \"CREDIT_CARD\"\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/payments/initiate", "host": ["{{baseUrl}}"], "path": ["payments", "initiate"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Renewals",
+      "item": [
+        {
+          "name": "Get All Renewals",
+          "event": [{"listen": "test", "script": {"exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));"]}}],
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{baseUrl}}/renewals?page=0&size=10", "host": ["{{baseUrl}}"], "path": ["renewals"], "query": [{"key": "page", "value": "0"}, {"key": "size", "value": "10"}]}
+          }
+        },
+        {
+          "name": "Get Renewal by ID",
+          "event": [{"listen": "test", "script": {"exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));"]}}],
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{baseUrl}}/renewals/1", "host": ["{{baseUrl}}"], "path": ["renewals", "1"]}
+          }
+        },
+        {
+          "name": "Generate Renewal Offer",
+          "event": [{"listen": "test", "script": {"exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));"]}}],
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"policyId\": 1\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/renewals/generate-offer", "host": ["{{baseUrl}}"], "path": ["renewals", "generate-offer"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Claims",
+      "item": [
+        {
+          "name": "Get All Claims",
+          "event": [{"listen": "test", "script": {"exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));"]}}],
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{baseUrl}}/claims?page=0&size=10", "host": ["{{baseUrl}}"], "path": ["claims"], "query": [{"key": "page", "value": "0"}, {"key": "size", "value": "10"}]}
+          }
+        },
+        {
+          "name": "Get Claim by ID",
+          "event": [{"listen": "test", "script": {"exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));", "pm.test('Has claim number', () => pm.expect(pm.response.json().data.claimNumber).to.not.be.empty);"]}}],
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{baseUrl}}/claims/1", "host": ["{{baseUrl}}"], "path": ["claims", "1"]}
+          }
+        },
+        {
+          "name": "Get Claims Queue",
+          "event": [{"listen": "test", "script": {"exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));"]}}],
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{baseUrl}}/claims/queue", "host": ["{{baseUrl}}"], "path": ["claims", "queue"]}
+          }
+        },
+        {
+          "name": "Submit Claim",
+          "event": [{"listen": "test", "script": {"exec": ["pm.test('Status 200/201', () => pm.expect(pm.response.code).to.be.oneOf([200, 201]));"]}}],
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"policyId\": 1,\n    \"claimType\": \"HEALTH\",\n    \"claimCategory\": \"REIMBURSEMENT\",\n    \"incidentDate\": \"2026-11-20\",\n    \"incidentLocation\": \"Mumbai\",\n    \"incidentDescription\": \"Medical expenses for hospitalization\",\n    \"requestedAmount\": 50000\n}"
+            },
+            "url": {"raw": "{{baseUrl}}/claims", "host": ["{{baseUrl}}"], "path": ["claims"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Notifications",
+      "item": [
+        {
+          "name": "Get Notifications",
+          "event": [{"listen": "test", "script": {"exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));"]}}],
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{baseUrl}}/notifications?userId=1&page=0&size=10", "host": ["{{baseUrl}}"], "path": ["notifications"], "query": [{"key": "userId", "value": "1"}, {"key": "page", "value": "0"}, {"key": "size", "value": "10"}]}
+          }
+        },
+        {
+          "name": "Get Unread Count",
+          "event": [{"listen": "test", "script": {"exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));"]}}],
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{baseUrl}}/notifications/count?userId=1", "host": ["{{baseUrl}}"], "path": ["notifications", "count"], "query": [{"key": "userId", "value": "1"}]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Audit",
+      "item": [
+        {
+          "name": "Get All Audit Logs",
+          "event": [{"listen": "test", "script": {"exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));", "pm.test('Has content', () => pm.expect(pm.response.json().data.content).to.be.an('array'));"]}}],
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{baseUrl}}/audit?page=0&size=15", "host": ["{{baseUrl}}"], "path": ["audit"], "query": [{"key": "page", "value": "0"}, {"key": "size", "value": "15"}]}
+          }
+        },
+        {
+          "name": "Get Audit Logs by Entity",
+          "event": [{"listen": "test", "script": {"exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));"]}}],
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{baseUrl}}/audit/entity/POLICY", "host": ["{{baseUrl}}"], "path": ["audit", "entity", "POLICY"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "Get Admin Dashboard Stats",
+          "event": [{"listen": "test", "script": {"exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));", "pm.test('Has stats', () => {", "    var data = pm.response.json().data;", "    pm.expect(data.totalCustomers).to.be.a('number');", "    pm.expect(data.activePolicies).to.be.a('number');", "});"]}}],
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{baseUrl}}/dashboard/admin", "host": ["{{baseUrl}}"], "path": ["dashboard", "admin"]}
+          }
+        },
+        {
+          "name": "Get Customer Dashboard Stats",
+          "event": [{"listen": "test", "script": {"exec": ["pm.test('Status 200', () => pm.response.to.have.status(200));"]}}],
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{baseUrl}}/dashboard/customer/1", "host": ["{{baseUrl}}"], "path": ["dashboard", "customer", "1"]}
+          }
+        }
+      ]
+    }
+  ]
+}
