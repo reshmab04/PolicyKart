@@ -229,7 +229,7 @@ public class DataSeeder implements CommandLineRunner {
 
         Customer customer3 = Customer.builder()
                 .customerId("CUST-2024-003")
-                .firstName("Rajesh").lastName("Verma")
+                .firstName("Karan").lastName("Kumar")
                 .dateOfBirth(LocalDate.of(1975, 12, 1))
                 .gender(Customer.Gender.MALE)
                 .maritalStatus(Customer.MaritalStatus.MARRIED)
@@ -237,7 +237,7 @@ public class DataSeeder implements CommandLineRunner {
                 .annualIncome(new BigDecimal("5000000"))
                 .customerType("Individual")
                 .mobileNumber("9876543230")
-                .email("rajesh.verma@email.com")
+                .email("karan.kumar@email.com")
                 .status(Customer.CustomerStatus.ACTIVE)
                 .registrationDate(LocalDate.of(2024, 1, 15))
                 .createdBy("admin@cis.com")
