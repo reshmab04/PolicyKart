@@ -96,12 +96,24 @@ export default function Login() {
                   </button>
                 </div>
               </div>
+              <div className="flex justify-end">
+                <Link to="/forgot-password" className="text-xs text-muted-foreground hover:text-primary hover:underline">
+                  Forgot password?
+                </Link>
+              </div>
               <Button type="submit" className="w-full" disabled={loading}>
                 {loading ? 'Signing in...' : 'Sign In'}
               </Button>
             </form>
           </CardContent>
         </Card>
+
+        <p className="text-center text-sm text-muted-foreground">
+          Don&apos;t have an account?{' '}
+          <Link to="/register" className="font-medium text-primary hover:underline">
+            Create account
+          </Link>
+        </p>
 
         <Card>
           <CardHeader className="pb-3">

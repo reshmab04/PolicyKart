@@ -24,6 +24,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
+import java.util.UUID;
 
 @Service
 public class AuthService {
@@ -87,6 +88,7 @@ public class AuthService {
         String refreshToken = tokenProvider.generateRefreshToken(userDetails);
 
         return AuthResponse.builder()
+                .id(user.getId())
                 .token(token)
                 .refreshToken(refreshToken)
                 .email(user.getEmail())
@@ -134,6 +136,7 @@ public class AuthService {
         String refreshToken = tokenProvider.generateRefreshToken(userDetails);
 
         return AuthResponse.builder()
+                .id(user.getId())
                 .token(token)
                 .refreshToken(refreshToken)
                 .email(user.getEmail())
@@ -152,6 +155,7 @@ public class AuthService {
                 .orElseThrow(() -> new UsernameNotFoundException("User not found"));
 
         return AuthResponse.builder()
+                .id(user.getId())
                 .email(user.getEmail())
                 .firstName(user.getFirstName())
                 .lastName(user.getLastName())
@@ -172,12 +176,47 @@ public class AuthService {
         userRepository.save(user);
 
         return AuthResponse.builder()
+                .id(user.getId())
                 .email(user.getEmail())
                 .firstName(user.getFirstName())
                 .lastName(user.getLastName())
                 .role(user.getRole())
                 .message("Profile updated successfully")
                 .build();
+    }
+
+    @Transactional
+    public String forgotPassword(String email) {
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new UsernameNotFoundException("No account found with email: " + email));
+
+        String resetToken = UUID.randomUUID().toString().substring(0, 8).toUpperCase();
+        user.setResetToken(resetToken);
+        user.setResetTokenExpiry(LocalDateTime.now().plusMinutes(15));
+        userRepository.save(user);
+
+        return resetToken;
+    }
+
+    @Transactional
+    public void resetPassword(String email, String resetToken, String newPassword) {
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new UsernameNotFoundException("No account found with email: " + email));
+
+        if (user.getResetToken() == null || !user.getResetToken().equals(resetToken)) {
+            throw new BadCredentialsException("Invalid reset token");
+        }
+
+        if (user.getResetTokenExpiry() == null || user.getResetTokenExpiry().isBefore(LocalDateTime.now())) {
+            throw new BadCredentialsException("Reset token has expired. Please request a new one.");
+        }
+
+        user.setPassword(passwordEncoder.encode(newPassword));
+        user.setResetToken(null);
+        user.setResetTokenExpiry(null);
+        user.setFailedLoginAttempts(0);
+        user.setLockedUntil(null);
+        userRepository.save(user);
     }
 
     @Transactional

@@ -38,6 +38,9 @@ import AuditLogPage from '@/pages/audit/AuditLog';
 import ProfilePage from '@/pages/profile/ProfilePage';
 import LandingPage from '@/pages/landing/LandingPage';
 import FeaturesPage from '@/pages/landing/FeaturesPage';
+import Register from '@/pages/auth/Register';
+import ForgotPassword from '@/pages/auth/ForgotPassword';
+import { ColdStartBanner } from '@/components/shared/ColdStartBanner';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -72,6 +75,8 @@ export default function App() {
             <Route path="/" element={<LandingPage />} />
             <Route path="/features" element={<FeaturesPage />} />
             <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
+            <Route path="/forgot-password" element={<ForgotPassword />} />
 
             <Route element={<ProtectedRoute />}>
               <Route element={<DashboardLayout />}>
@@ -107,6 +112,7 @@ export default function App() {
 
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
+          <ColdStartBanner />
           <Toaster position="top-right" />
         </AuthProvider>
       </BrowserRouter>

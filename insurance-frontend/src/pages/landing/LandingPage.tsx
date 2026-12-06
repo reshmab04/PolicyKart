@@ -66,6 +66,9 @@ export default function LandingPage() {
             <Button size="sm" asChild>
               <Link to="/login">Sign In</Link>
             </Button>
+            <Button size="sm" variant="default" asChild className="bg-emerald-600 hover:bg-emerald-700">
+              <Link to="/register">Sign Up</Link>
+            </Button>
           </div>
         </div>
       </header>

@@ -38,7 +38,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const auth = response.data.data;
       localStorage.setItem('token', auth.token);
       const userData: User = {
-        id: 0,
+        id: auth.id,
         email: auth.email,
         firstName: auth.firstName,
         lastName: auth.lastName,
@@ -59,7 +59,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const auth = response.data.data;
       localStorage.setItem('token', auth.token);
       const userData: User = {
-        id: 0,
+        id: auth.id,
         email: auth.email,
         firstName: auth.firstName,
         lastName: auth.lastName,

@@ -13,6 +13,8 @@ import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Map;
+
 @RestController
 @RequestMapping("/api/auth")
 @Tag(name = "Authentication", description = "Authentication and authorization endpoints")
@@ -65,5 +67,27 @@ public class AuthController {
             @Valid @RequestBody PasswordChangeRequest request) {
         authService.changePassword(request);
         return ResponseEntity.ok(ApiResponse.success("Password changed successfully"));
+    }
+
+    @PostMapping("/forgot-password")
+    @Operation(summary = "Forgot Password", description = "Request a password reset token")
+    public ResponseEntity<ApiResponse<Map<String, String>>> forgotPassword(
+            @RequestBody Map<String, String> request) {
+        String email = request.get("email");
+        String resetToken = authService.forgotPassword(email);
+        return ResponseEntity.ok(ApiResponse.success(
+                "Reset token generated. In production, this would be sent via email.",
+                Map.of("resetToken", resetToken)));
+    }
+
+    @PostMapping("/reset-password")
+    @Operation(summary = "Reset Password", description = "Reset password using reset token")
+    public ResponseEntity<ApiResponse<Void>> resetPassword(
+            @RequestBody Map<String, String> request) {
+        authService.resetPassword(
+                request.get("email"),
+                request.get("resetToken"),
+                request.get("newPassword"));
+        return ResponseEntity.ok(ApiResponse.success("Password reset successfully. You can now sign in."));
     }
 }
