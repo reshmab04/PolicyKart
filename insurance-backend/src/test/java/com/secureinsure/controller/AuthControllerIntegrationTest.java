@@ -113,7 +113,7 @@ class AuthControllerIntegrationTest {
     @Test
     @DisplayName("Protected endpoint without token returns 401")
     void protectedEndpointNoToken() throws Exception {
-        mockMvc.perform(get("/api/products"))
+        mockMvc.perform(get("/api/customers"))
                 .andExpect(status().isUnauthorized());
     }
 
