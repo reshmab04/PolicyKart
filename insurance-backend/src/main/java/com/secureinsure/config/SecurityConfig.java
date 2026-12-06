@@ -61,6 +61,7 @@ public class SecurityConfig {
                         .requestMatchers("/h2-console/**").hasRole("SUPER_ADMIN")
                         .requestMatchers("/swagger-ui/**", "/swagger-ui.html", "/api-docs/**", "/v3/api-docs/**").permitAll()
                         .requestMatchers("/actuator/**", "/api/health").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/products", "/api/products/{id}", "/api/products/{id}/calculate-premium").permitAll()
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
 
                         // Admin-only endpoints

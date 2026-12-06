@@ -65,4 +65,20 @@ public class CustomerController {
         return ResponseEntity.ok(ApiResponse.<CustomerResponse>builder()
                 .success(true).message("Customer updated successfully").data(customer).build());
     }
+
+    @PatchMapping("/{id}/deactivate")
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'ADMIN')")
+    public ResponseEntity<ApiResponse<CustomerResponse>> deactivateCustomer(@PathVariable Long id) {
+        CustomerResponse customer = customerService.deactivateCustomer(id);
+        return ResponseEntity.ok(ApiResponse.<CustomerResponse>builder()
+                .success(true).message("Customer deactivated").data(customer).build());
+    }
+
+    @PatchMapping("/{id}/activate")
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'ADMIN')")
+    public ResponseEntity<ApiResponse<CustomerResponse>> activateCustomer(@PathVariable Long id) {
+        CustomerResponse customer = customerService.activateCustomer(id);
+        return ResponseEntity.ok(ApiResponse.<CustomerResponse>builder()
+                .success(true).message("Customer activated").data(customer).build());
+    }
 }

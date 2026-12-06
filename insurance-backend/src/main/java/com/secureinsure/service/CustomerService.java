@@ -195,6 +195,22 @@ public class CustomerService {
         return toDetailResponse(saved);
     }
 
+    @Transactional
+    public CustomerResponse deactivateCustomer(Long id) {
+        Customer customer = customerRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Customer not found with id: " + id));
+        customer.setStatus(Customer.CustomerStatus.INACTIVE);
+        return toResponse(customerRepository.save(customer));
+    }
+
+    @Transactional
+    public CustomerResponse activateCustomer(Long id) {
+        Customer customer = customerRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Customer not found with id: " + id));
+        customer.setStatus(Customer.CustomerStatus.ACTIVE);
+        return toResponse(customerRepository.save(customer));
+    }
+
     private CustomerResponse toResponse(Customer c) {
         return CustomerResponse.builder()
                 .id(c.getId())

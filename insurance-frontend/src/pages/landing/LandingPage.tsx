@@ -159,7 +159,7 @@ export default function LandingPage() {
                       ))}
                     </div>
                     <Button className="w-full" asChild>
-                      <Link to="/register">Calculate Your Premium</Link>
+                      <Link to="/calculator">Calculate Your Premium</Link>
                     </Button>
                   </div>
                 </div>
