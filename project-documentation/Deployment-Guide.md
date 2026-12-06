@@ -1,9 +1,14 @@
 # Deployment Guide — PolicyKart
 
 **Project**: PolicyKart (SecureInsure) — Core Insurance Management System
-**Version**: 1.0
-**Date**: November 2026
+**Version**: 2.0
+**Date**: December 2026
 **Cost**: $0 (free tier services)
+**Live URLs**:
+- Frontend: https://policy-kart-u4tm.vercel.app
+- Backend API: https://policykart-backend.onrender.com
+- Swagger UI: https://policykart-backend.onrender.com/swagger-ui.html
+- Health Check: https://policykart-backend.onrender.com/api/health
 
 ---
 

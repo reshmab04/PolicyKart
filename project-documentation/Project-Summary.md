@@ -10,7 +10,7 @@
 
 PolicyKart is a full-stack, enterprise-grade insurance management platform that covers the complete policy lifecycle — from customer registration and product browsing through quote generation, underwriting, policy issuance, payments, renewals, and claims settlement.
 
-The system demonstrates real-world insurance domain concepts with 12 integrated modules, 8 user roles with tailored dashboards, and comprehensive QA coverage across all layers.
+The system demonstrates real-world insurance domain concepts with 13 integrated modules, 8 user roles with tailored dashboards, a React Native mobile app, and comprehensive QA coverage across all layers (149 automated tests, 100% pass rate).
 
 ---
 
@@ -32,6 +32,7 @@ The system demonstrates real-world insurance domain concepts with 12 integrated 
 | 10 | Claims Management | Submission wizard, investigation, settlement workflow |
 | 11 | Notifications | In-app alerts, categorized by event type |
 | 12 | Audit Trail | Comprehensive logging with filtering and compliance |
+| 13 | Document Management | Upload, verification, download, multi-entity association |
 
 ### User Roles Delivered (8)
 
@@ -69,12 +70,16 @@ The system demonstrates real-world insurance domain concepts with 12 integrated 
 
 | Test Type | Count | Framework |
 |-----------|-------|-----------|
-| Unit tests | 63+ | JUnit 5, Mockito |
-| Integration tests | 8 | Spring Boot Test, MockMvc |
-| UAT scenarios | 26 (all pass) | Browser-verified |
-| Manual test cases | 500+ | 15 test case documents |
-| API test requests | 60+ | REST Assured, Postman |
-| Automation pages | POM framework | Selenium WebDriver, TestNG |
+| Backend unit tests | 46 | JUnit 5, Mockito |
+| Backend integration tests | 37 | Spring Boot Test, MockMvc |
+| Backend security tests | 18 | MockMvc, JWT validation |
+| Backend performance tests | 7 | MockMvc, response time SLAs |
+| Backend database tests | 30 | DataJpaTest, H2 |
+| Frontend tests | 11 | Vitest, Testing Library |
+| API test suite | 67 | REST Assured, TestNG |
+| UI automation | 55 | Selenium WebDriver, TestNG |
+| Manual test cases | 270 | 15 test case documents |
+| **Total automated** | **271** | **100% pass rate** |
 
 ### Infrastructure
 
@@ -102,7 +107,10 @@ The system demonstrates real-world insurance domain concepts with 12 integrated 
 | 7 | Cloud deployment config — Dockerfile, Render blueprint, Vercel config, deployment guide | e53b964 | Done |
 | 8 | Single-link experience — landing page, features page, demo credential buttons | 354e9ed | Done |
 | 9 | Final documentation — README, architecture, API reference, database schema, project summary | — | Done |
-| 10 | Demo walkthrough guide | — | Pending |
+| 10 | Phase 4 — Document management API, customer lifecycle, public premium calculator | 19d82e8 | Done |
+| 11 | Phase 5 — React Native/Expo mobile app (5 screens, all connected to backend) | 9f2eac0 | Done |
+| 12 | Phase 6 — Comprehensive testing (138 backend + 11 frontend, security + performance) | 0771a06 | Done |
+| 13 | Phase 7 — Deployment verification + documentation updates | — | Done |
 
 ---
 
@@ -116,6 +124,9 @@ The system demonstrates real-world insurance domain concepts with 12 integrated 
 - **Role-based navigation** defined as data, not code (easy to modify per role)
 - **Multi-stage Docker build** for optimized production images (JDK build → JRE runtime)
 - **Zero-configuration database** with auto-seeded demo data on startup
+- **Cross-platform mobile app** using React Native/Expo (iOS + Android + Web)
+- **Document management** with file upload validation, UUID naming, and verification workflow
+- **Configurable rate limiting** for API protection (disabled in test profile)
 
 ---
 

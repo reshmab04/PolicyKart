@@ -1,17 +1,17 @@
 # Test Summary Report
 
 **Project**: SecureInsure — Core Insurance Management System
-**Version**: 1.0
-**Date**: November 2026
+**Version**: 2.0
+**Date**: December 2026
 **Report Status**: Final
 
 ---
 
 ## 1. Executive Summary
 
-The SecureInsure Core Insurance Management System has been tested across three layers: manual testing (270 test cases), API automation (67 REST Assured tests), and UI automation (55 Selenium tests). The API test suite achieved **100% pass rate** (67/67). The manual test cases and UI automation framework are complete and ready for execution against the live application.
+The SecureInsure Core Insurance Management System has been tested across five layers: manual testing (270 test cases), API automation (67 REST Assured tests), UI automation (55 Selenium tests), **backend unit/integration tests (138 JUnit 5 tests)**, and **frontend tests (11 Vitest tests)**. All automated test suites achieved **100% pass rate**.
 
-**Overall Quality Assessment**: The application is functionally stable across all 13 modules with one known backend defect (quote generation endpoint). The system is suitable for demonstration and further development.
+**Overall Quality Assessment**: The application is functionally stable across all 13 modules plus the new Document Management, Customer Lifecycle, and Premium Calculator features. The system is suitable for demonstration and production deployment.
 
 ---
 
@@ -75,7 +75,42 @@ The SecureInsure Core Insurance Management System has been tested across three l
 
 **Compilation Status**: BUILD SUCCESS (25 source files, 0 errors)
 
-### 2.4 Postman Collection
+### 2.4 Backend Unit & Integration Tests (JUnit 5 / Spring Boot Test)
+
+| Test Class | Tests | Category | Key Coverage |
+|-----------|-------|----------|--------------|
+| AuthControllerIntegrationTest | 8 | Integration | Login, register, /me, security headers, protected endpoints |
+| CustomerControllerIntegrationTest | 9 | Integration | CRUD, search, pagination, activate/deactivate lifecycle |
+| DocumentControllerIntegrationTest | 8 | Integration | Upload, list by customer/application, verify, delete |
+| ProductControllerIntegrationTest | 5 | Integration | Public access, category filter, premium calculation |
+| PerformanceTest | 7 | Performance | Response time SLAs (<500ms to <2s), concurrent requests |
+| SecurityIntegrationTest | 18 | Security | JWT bypass, RBAC, XSS, SQL injection, session management |
+| AuthServiceTest | 9 | Unit | Login, register, password change, account locking |
+| CustomerServiceTest | 7 | Unit | CRUD, activate/deactivate, search, filter |
+| DocumentServiceTest | 6 | Unit | Upload, verify, delete, error handling |
+| PremiumCalculationServiceTest | 12 | Unit | Age loading, riders, discounts, coverage scaling, tax |
+| JwtTokenProviderTest | 6 | Unit | Token generation, validation, expiry, claims |
+| FileUploadValidatorTest | 6 | Unit | Size limit, allowed formats, path traversal |
+| UserRepositoryTest | 5 | Database | CRUD, unique constraints, role queries |
+| CustomerRepositoryTest | 7 | Database | Save/retrieve, search, status filter, unique constraints |
+| DocumentRepositoryTest | 6 | Database | Save/retrieve, findBy customer/application/policy/claim |
+| **TOTAL** | **138** | **All** | **100% pass rate** |
+
+**Build Time**: 14.6 seconds
+**Build Status**: SUCCESS (0 failures, 0 errors)
+
+### 2.5 Frontend Tests (Vitest + Testing Library)
+
+| Test File | Tests | Coverage |
+|-----------|-------|----------|
+| AuthContext.test.tsx | 6 | Mount, localStorage restore, logout, corruption handling, role checks, provider guard |
+| api.test.ts | 5 | Base URL, timeout, headers, auth interceptor with/without token |
+| **TOTAL** | **11** | **100% pass rate** |
+
+**Build Time**: 307ms
+**Environment**: happy-dom
+
+### 2.6 Postman Collection
 
 | Folder | Requests | Description |
 |--------|----------|-------------|

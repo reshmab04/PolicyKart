@@ -54,8 +54,10 @@
 | GET | `/api/customers/{id}` | ADMIN, AGENT, QA | Get customer by ID |
 | POST | `/api/customers` | ADMIN, AGENT | Create customer |
 | PUT | `/api/customers/{id}` | ADMIN, AGENT | Update customer |
+| PATCH | `/api/customers/{id}/deactivate` | ADMIN | Deactivate customer (set status INACTIVE) |
+| PATCH | `/api/customers/{id}/activate` | ADMIN | Activate customer (set status ACTIVE) |
 
-**Query parameters** (GET list): `page`, `size`, `search`, `sort`
+**Query parameters** (GET list): `page`, `size`, `search`, `status`, `sortBy`, `sortDir`
 
 ---
 
@@ -63,12 +65,30 @@
 
 | Method | Endpoint | Access | Description |
 |--------|----------|--------|-------------|
-| GET | `/api/products` | All authenticated | List products (paginated, filterable) |
-| GET | `/api/products/{id}` | All authenticated | Get product by ID |
-| GET | `/api/products/{id}/calculate-premium` | All authenticated | Calculate premium for product |
+| GET | `/api/products` | **Public** | List products (filterable by category) |
+| GET | `/api/products/{id}` | **Public** | Get product by ID |
+| GET | `/api/products/{id}/calculate-premium` | **Public** | Calculate premium for product |
 
-**Query parameters** (GET list): `page`, `size`, `type`, `status`, `search`
-**Premium calculation params**: `coverageAmount`, `age`, `policyDuration`
+**Query parameters** (GET list): `category` (HEALTH, LIFE, TERM, MOTOR, TRAVEL)
+**Premium calculation params**: `customerAge`, `coverageAmount`, `policyDuration`, `hasRiders`, `hasAddOns`
+
+**Premium response** (`data` field):
+```json
+{
+  "productId": 1,
+  "basePremium": 25000.00,
+  "ageLoading": 1250.00,
+  "riskLoading": 2500.00,
+  "riderPremium": 2000.00,
+  "addOnPremium": 1250.00,
+  "discount": 0.00,
+  "subtotal": 32000.00,
+  "taxPercentage": 18,
+  "taxAmount": 5760.00,
+  "finalPremium": 37760.00,
+  "monthlyPremium": 3146.67
+}
+```
 
 ---
 
@@ -198,6 +218,29 @@
 | GET | `/api/audit/entity/{entityType}` | ADMIN, QA | Filter by entity type |
 | GET | `/api/audit/user/{userId}` | ADMIN, QA | Filter by user |
 | POST | `/api/audit` | ADMIN | Create audit entry |
+
+---
+
+## Document Management
+
+| Method | Endpoint | Access | Description |
+|--------|----------|--------|-------------|
+| POST | `/api/documents` | ADMIN, AGENT, CUSTOMER | Upload document (multipart) |
+| GET | `/api/documents/customer/{customerId}` | ADMIN, AGENT, CUSTOMER, QA | List documents by customer |
+| GET | `/api/documents/application/{applicationId}` | ADMIN, AGENT, UNDERWRITER, QA | List documents by application |
+| GET | `/api/documents/claim/{claimId}` | ADMIN, CLAIMS_OFFICER, QA | List documents by claim |
+| GET | `/api/documents/policy/{policyId}` | ADMIN, AGENT, QA | List documents by policy |
+| GET | `/api/documents/{id}/download` | All authenticated | Download document file |
+| PATCH | `/api/documents/{id}/verify` | ADMIN | Verify/reject document |
+| DELETE | `/api/documents/{id}` | ADMIN | Delete document |
+
+**Upload request** (multipart/form-data):
+- `file` — the document file (PDF, JPEG, PNG, GIF, DOC, DOCX; max 10MB)
+- `customerId` — customer ID (required)
+- `documentType` — one of: IDENTITY, KYC, ADDRESS_PROOF, MEDICAL, APPLICATION, POLICY, PAYMENT_RECEIPT, CLAIM, SUPPORTING
+- `applicationId`, `policyId`, `claimId` — optional association IDs
+
+**Verify params**: `status` (VERIFIED, REJECTED), `remarks` (optional)
 
 ---
 
